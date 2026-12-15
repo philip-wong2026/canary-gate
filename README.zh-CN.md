@@ -8,6 +8,10 @@
 
 **零依赖纯 Python 的 AI 代理防偷懒握手协议（Proof-of-Read）、写前硬门禁与多 AI 派活跨家验收内核。**
 
+<p align="center">
+  <img src="assets/demo.gif" alt="CanaryGate 10秒零额度终端演示" width="820">
+</p>
+
 别再轻信 AI 嘴上说「我读过你的 `AGENTS.md` 了」。
 
 CanaryGate 把你本地的 Markdown 规则变成**运行期单一事实来源（Runtime SSOT）**：

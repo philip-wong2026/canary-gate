@@ -8,6 +8,10 @@
 
 **Proof-of-Read for AI coding & office agents: dynamic startup handshake, PreToolUse write gate, and multi-AI task dispatch with cross-model review — in zero-dependency Python.**
 
+<p align="center">
+  <img src="assets/demo.gif" alt="CanaryGate 10-second zero-quota demo" width="820">
+</p>
+
 Stop trusting an AI agent when it says *"I read your `AGENTS.md`."*
 
 CanaryGate turns your local Markdown rules into a **Runtime Single Source of Truth (SSOT)**:
