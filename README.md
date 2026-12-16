@@ -77,3 +77,7 @@ Check out our flagship showcase repository: **[Model 82](https://github.com/phil
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+---
+
+Built by **Philip** ([@philipmodel82](https://x.com/philipmodel82) · [philwong2015@gmail.com](mailto:philwong2015@gmail.com)). Questions, feedback, and workflow discussions are welcome via GitHub Issues or X.
