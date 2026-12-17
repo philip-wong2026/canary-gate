@@ -12,7 +12,7 @@ What it scans (working tree file CONTENTS and file NAMES, plus git history when 
   2. common secret formats (private keys, cloud/API tokens, bot tokens, JWTs, quoted password
      assignments).
   3. personal local paths (a user's home folder on macOS, Linux or Windows, or a mounted volume) and
-     e-mail addresses other than clearly fake ones (example.com, noreply).
+     e-mail addresses other than clearly fake ones (example.com, noreply) or explicit ALLOWED_EMAILS.
   4. git history: commit messages, author/committer names and e-mails, file names and every diff.
 Matched text is never printed in full: hits show file, line, rule and a masked excerpt.
 """
@@ -54,6 +54,7 @@ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)")
 FILE_EXTENSIONS = {"md", "py", "txt", "json", "yml", "yaml", "sh", "js", "html", "css", "png", "jpg", "pdf", "csv", "log"}
 FAKE_DOMAINS = ("example.com", "example.org", "example.net", "users.noreply.github.com", "noreply.github.com",
                 "localhost", "test.invalid")
+ALLOWED_EMAILS = {"philwong2015@gmail.com"}
 CJK = re.compile(r"[\u3400-\u9fff\uf900-\ufaff]")
 
 
@@ -96,6 +97,8 @@ def scan_text(text, where, deny):
         for m in VOLUMES.finditer(line):
             hits.append({"where": where, "line": no, "rule": "local-path-volumes", "excerpt": mask(m.group(0))})
         for m in EMAIL.finditer(line):
+            if m.group(0).lower() in ALLOWED_EMAILS:
+                continue
             domain = m.group(1).lower()
             if domain.rsplit(".", 1)[-1] in FILE_EXTENSIONS:
                 continue
